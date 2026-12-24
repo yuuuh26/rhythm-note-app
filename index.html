@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <!--
+    CSP (docs/DESIGN.md §10.2):
+    本番公開時は connect-src のプレースホルダ https://rhythm-note-backup.dengana-10011212.workers.dev を
+    app/config.js の apiBase と同一の実 Worker オリジン1件へ差し替えてください。
+  -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'none'; connect-src https://rhythm-note-backup.dengana-10011212.workers.dev; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="description" content="自分用の小さなノート">
+  <meta name="theme-color" content="#083F46">
+  <title>かさね</title>
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png">
+  <link rel="apple-touch-icon" sizes="192x192" href="./icons/icon-192.png">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <!-- Privacy cover: always shown on background transition; 1-tap unlock when coverOnResume is ON -->
+  <div id="privacy-cover" class="privacy-cover" hidden aria-hidden="true">
+    <div class="privacy-cover-inner">
+      <div class="privacy-cover-title">かさね</div>
+      <button type="button" id="privacy-unlock-btn" class="btn btn-primary privacy-unlock-btn" hidden>開く</button>
+    </div>
+  </div>
+
+  <div id="app-shell" class="app-shell">
+    <header class="app-header">
+      <div class="header-left">
+        <button type="button" id="header-back-btn" class="btn-icon" hidden aria-label="戻る">←</button>
+        <span class="app-brand">かさね</span>
+      </div>
+      <h1 id="screen-heading" class="screen-heading">今日</h1>
+      <div id="header-status-chip" class="header-status-chip" aria-live="polite"></div>
+    </header>
+
+    <div id="update-banner" class="update-banner" hidden role="status">
+      <span>新しい版の準備ができました。</span>
+      <button type="button" id="update-reload-btn" class="btn btn-small btn-primary">再読込</button>
+    </div>
+
+    <main id="main-content" class="main-content" tabindex="-1">
+      <div class="loading-box">読み込み中…</div>
+    </main>
+
+    <nav id="bottom-nav" class="bottom-nav" aria-label="画面切替">
+      <button type="button" class="nav-tab is-active" data-tab="today" aria-current="page">今日</button>
+      <button type="button" class="nav-tab" data-tab="calendar">カレンダー</button>
+      <button type="button" class="nav-tab" data-tab="forecast">見通し</button>
+      <button type="button" class="nav-tab" data-tab="settings">設定</button>
+    </nav>
+  </div>
+
+  <div id="toast-region" class="toast-region" aria-live="polite"></div>
+  <div id="modal-root" class="modal-root" hidden></div>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
