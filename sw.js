@@ -1,10 +1,10 @@
-// Service Worker for かさね (rhythm-note-app) v1.0.0
+// Service Worker for かさね (rhythm-note-app) v1.0.1
 // Scope: /rhythm-note-app/
 // Caches ONLY versioned static shell assets on the same origin.
 // NEVER caches API responses, cross-origin requests, or authenticated responses.
 
 const CACHE_PREFIX = 'rhythm-note-app-shell-';
-const CACHE_NAME = `${CACHE_PREFIX}v1.0.0`;
+const CACHE_NAME = `${CACHE_PREFIX}v1.0.1`;
 
 const SHELL_ASSETS = [
   './',

@@ -1,4 +1,4 @@
-// Main controller for かさね (rhythm-note-app) v1.0.0
+// Main controller for かさね (rhythm-note-app) v1.0.1
 // Handles startup (IndexedDB first), navigation, Tokyo date rollover, privacy cover,
 // quick inputs, detail editing, pregnancy mode, cloud backup/restore, and file I/O.
 
@@ -50,6 +50,7 @@ import {
 import {
   el,
   renderCalendarView,
+  renderAttemptBirthEstimate,
   renderDetailView,
   renderForecastView,
   renderSettingsView,
@@ -903,18 +904,29 @@ function handleQuickEndedToday(today) {
 
 function handleQuickAttempt(initialDate) {
   let chosen = initialDate;
+  const estimateRegion = el('div', { 'aria-live': 'polite' });
+  const refreshEstimate = () => {
+    estimateRegion.textContent = '';
+    if (isValidDateString(chosen) && chosen <= appState.today) {
+      const card = renderAttemptBirthEstimate(chosen);
+      if (card) estimateRegion.appendChild(card);
+    }
+  };
   const dateInput = el('input', {
     type: 'date',
     class: 'input',
     max: appState.today,
     value: chosen,
-    onChange: (e) => {
+    onInput: (e) => {
       chosen = e.target.value;
+      refreshEstimate();
     },
   });
 
+  refreshEstimate();
   openModal('子作りを記録', [
     el('div', { class: 'field' }, el('label', null, '日付'), dateInput),
+    estimateRegion,
     el(
       'div',
       { class: 'btn-row' },

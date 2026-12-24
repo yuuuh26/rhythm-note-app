@@ -64,6 +64,23 @@ export function addDays(dateStr, k) {
 }
 
 /**
+ * Hypothetical delivery dates if intercourse on attemptDate leads to conception.
+ * Approximate conception: day 0–5; estimated due date: conception + 266 days.
+ * Term delivery: 37w0d–41w6d (245–279 days after conception).
+ * Sources: NHS pregnancy due date calculator; Royal Berkshire NHS "Baby due dates";
+ * ACOG term pregnancy definitions. Not a pregnancy or fertility assessment.
+ */
+export function estimateBirthFromAttempt(attemptDate) {
+  if (!isValidDateString(attemptDate)) return null;
+  const dates = {
+    due: { start: addDays(attemptDate, 266), end: addDays(attemptDate, 271) },
+    birth: { start: addDays(attemptDate, 245), end: addDays(attemptDate, 284) },
+  };
+  return Object.values(dates).every(r => isValidDateString(r.start) && isValidDateString(r.end))
+    ? dates : null;
+}
+
+/**
  * Calendar day difference: later - earlier (same day = 0, next day = 1).
  */
 export function diffDays(laterDateStr, earlierDateStr) {

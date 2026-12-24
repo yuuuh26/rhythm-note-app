@@ -12,6 +12,7 @@ import {
   formatTokyoDateTime,
   getCalendarDayMarkers,
   getPeriodDurationDays,
+  estimateBirthFromAttempt,
 } from './calendar.js';
 
 /**
@@ -56,6 +57,26 @@ export function el(tag, attrs = null, ...children) {
 function formatRangeText(range, includeYear = false) {
   if (!range) return '';
   return `${formatDisplayDate(range.start, includeYear)}〜${formatDisplayDate(range.end, includeYear)}`;
+}
+
+// Derived display only: never written to records or the backup payload.
+export function renderAttemptBirthEstimate(date) {
+  const estimate = estimateBirthFromAttempt(date);
+  if (!estimate) return null;
+  return el(
+    'div',
+    { class: 'notice-box attempt-birth-estimate', 'aria-live': 'polite' },
+    el('div', { class: 'card-title' }, 'もしこの日に妊娠につながったら'),
+    el('div', { class: 'kv-row' },
+      el('span', { class: 'kv-label' }, '出産予定日の目安'),
+      el('span', { class: 'kv-value' }, formatRangeText(estimate.due, true))
+    ),
+    el('div', { class: 'kv-row' },
+      el('span', { class: 'kv-label' }, '出産時期の目安（正期産）'),
+      el('span', { class: 'kv-value' }, formatRangeText(estimate.birth, true))
+    ),
+    el('div', { class: 'small-note' }, '受精まで最大5日程度のずれと妊娠37週0日〜41週6日を考慮。妊娠の成立を示すものではなく、範囲外の出産もあります。正式な予定日は産婦人科で確認してください。')
+  );
 }
 
 function findDailyRecord(records, dateStr) {
@@ -314,7 +335,8 @@ export function renderTodayView({
       'section',
       { class: 'card' },
       el('h2', { class: 'card-title' }, 'クイック記録'),
-      el('div', { class: 'quick-actions-grid' }, quickButtons)
+      el('div', { class: 'quick-actions-grid' }, quickButtons),
+      hasAttemptToday ? renderAttemptBirthEstimate(today) : null
     )
   );
 
@@ -690,6 +712,7 @@ export function renderCalendarView({
         markersSummary.length > 0
           ? el('div', { class: 'small-note' }, markersSummary.join(' ／ '))
           : el('div', { class: 'small-note' }, 'この日の生理・排卵・子作りの記録はありません'),
+        hasAttempt ? renderAttemptBirthEstimate(selectedDate) : null,
         selectedDate <= today
           ? el(
               'button',
@@ -776,6 +799,7 @@ export function renderDetailView({
           onChange: (e) => actions.onDraftChange({ hasAttempt: e.target.checked }),
         })
       ),
+      draft.hasAttempt ? renderAttemptBirthEstimate(date) : null,
       el(
         'div',
         { class: 'toggle-row' },

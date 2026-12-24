@@ -1,4 +1,4 @@
-/* Styles for かさね (rhythm-note-app) v1.0.0
+/* Styles for かさね (rhythm-note-app) v1.0.1
    Mobile-first Android Chrome / Pixel 9 Pro layout, neutral aesthetic, system fonts only. */
 
 :root {
@@ -883,4 +883,24 @@ button {
   overflow: hidden;
   clip: rect(0 0 0 0);
   white-space: nowrap;
+}
+
+/* Hypothetical birth window: visually separate from medical warnings. */
+.attempt-birth-estimate {
+  display: grid;
+  gap: 6px;
+  margin: 10px 0 4px;
+  background: var(--surface-alt);
+  border-color: var(--border-strong);
+  color: var(--text);
+}
+.attempt-birth-estimate .kv-row {
+  display: grid;
+  gap: 2px;
+}
+.attempt-birth-estimate .kv-value {
+  text-align: left;
+  font-size: 1rem;
+  color: var(--primary);
+  overflow-wrap: anywhere;
 }

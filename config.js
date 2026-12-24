@@ -1,11 +1,11 @@
-// Public configuration for かさね (rhythm-note-app) v1.0.0
+// Public configuration for かさね (rhythm-note-app) v1.0.1
 // No personal records or secrets may be stored here.
 
 export const CONFIG = Object.freeze({
   appId: 'rhythm-note-app',
   appName: 'かさね',
   appDescription: '自分用の小さなノート',
-  version: 'v1.0.0',
+  version: 'v1.0.1',
   authorLabel: 'Made by YUU',
   publicUrl: 'https://yuuuh26.github.io/rhythm-note-app/',
   // Replace with actual deployed Cloudflare Worker origin before production release.
